@@ -85,9 +85,9 @@ export default function UserIdentity({ onJoin }: any) {
 
   return (
 
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-gray-100 to-gray-200">
+    <div className="flex items-center justify-center min-h-screen px-4 bg-gradient-to-br from-gray-100 to-gray-200">
 
-      <div className="bg-white shadow-2xl rounded-2xl p-10 w-[420px] text-center">
+      <div className="bg-white shadow-2xl rounded-2xl p-8 sm:p-10 w-full max-w-[420px] text-center">
 
         {/* Logo */}
         <div className="flex justify-center mb-4">
@@ -97,18 +97,18 @@ export default function UserIdentity({ onJoin }: any) {
         </div>
 
         {/* Title */}
-        <h1 className="text-2xl font-semibold mb-2">
+        <h1 className="text-2xl font-semibold mb-2 text-gray-900">
           Trademarkia Sheets
         </h1>
 
-        <p className="text-gray-500 mb-8">
+        <p className="text-gray-700 sm:text-gray-500 mb-8">
           Collaborate on trademark workbooks
         </p>
 
         {/* Input */}
         <div className="text-left mb-5">
 
-          <label className="text-sm text-gray-600">
+          <label className="text-sm text-gray-700 sm:text-gray-600">
             Display Name
           </label>
 

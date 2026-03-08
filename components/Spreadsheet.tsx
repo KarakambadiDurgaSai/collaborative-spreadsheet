@@ -176,7 +176,7 @@ export default function Spreadsheet({ docId, user }: Props) {
 
       {/* HEADER */}
     
-      <div className="flex items-center justify-between px-2 py-2 bg-white mb-2">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between px-2 sm:px-4 py-2 bg-white mb-2 gap-2">
 
         <div className="flex items-center gap-3">
 
@@ -185,11 +185,11 @@ export default function Spreadsheet({ docId, user }: Props) {
           </div>
 
           <div>
-            <h1 className="text-base font-semibold">
+            <h1 className="text-base font-semibold text-gray-900">
               Trademarkia Sheets
             </h1>
 
-            <p className="text-[13px] text-gray-500">
+            <p className="text-[13px] text-gray-700 sm:text-gray-500">
               Workbook · {docId}
             </p>
           </div>
@@ -205,7 +205,7 @@ export default function Spreadsheet({ docId, user }: Props) {
             {user.name[0]}
           </div>
 
-          <span className="text-base text-gray-700">
+          <span className="text-base text-gray-900 sm:text-gray-700">
             {user.name}
           </span>
 
@@ -219,14 +219,12 @@ export default function Spreadsheet({ docId, user }: Props) {
 
      {/* ACTIVE USERS */}
 
-<div className="px-4 py-3 bg-white border border-gray-300 rounded-md mx-2 mb-3">
+<div className="px-3 sm:px-4 py-3 bg-white border border-gray-300 rounded-md mx-2 mb-3">
 
-  {/* Heading */}
   <div className="text-sm font-semibold text-gray-600 mb-2">
     Active Users
   </div>
 
-  {/* Users List */}
   <div className="flex flex-wrap gap-2">
 
     {users.map((u: any, i) => (
@@ -245,10 +243,9 @@ export default function Spreadsheet({ docId, user }: Props) {
 
 </div>
 
-
       {/* TOOLBAR */}
 
-      <div className="flex items-center justify-between px-2 py-2 bg-gray-100 mb-4">
+      <div className="flex flex-wrap items-center justify-between px-2 sm:px-4 py-2 bg-gray-100 mb-4 gap-2">
 
         <div className="flex items-center gap-4">
 
@@ -310,7 +307,7 @@ export default function Spreadsheet({ docId, user }: Props) {
 
         <button
           onClick={exportCSV}
-          className="px-4 py-2 text-base bg-blue-600 text-white rounded hover:bg-blue-600"
+          className="px-4 py-2 text-base bg-blue-600 text-white rounded hover:bg-blue-700"
         >
           Export CSV
         </button>
@@ -337,17 +334,16 @@ export default function Spreadsheet({ docId, user }: Props) {
           value={formulaValue}
           onChange={(e) => updateFormula(e.target.value)}
           placeholder="Enter value or formula"
-          className="w-[650px] h-8 border rounded px-3 text-xs outline-none focus:ring-1 focus:ring-blue-400"
+          className="w-full sm:w-[650px] h-8 border rounded px-3 text-xs outline-none focus:ring-1 focus:ring-blue-400"
         />
 
       </div>
 
-
       {/* TABLE */}
 
-      <div className="flex-1 overflow-auto p-4">
+      <div className="flex-1 overflow-auto px-2 sm:px-4 py-4">
 
-        <table className="border-collapse text-[12px]">
+        <table className="border-collapse text-[12px] min-w-[800px]">
 
           <thead>
 

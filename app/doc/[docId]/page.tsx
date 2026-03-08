@@ -32,7 +32,7 @@ export default function DocumentPage() {
 
   return (
 
-    <div className="p-6">
+    <div className="px-2 sm:px-6 py-4">
 
       <Spreadsheet
         docId={docId}

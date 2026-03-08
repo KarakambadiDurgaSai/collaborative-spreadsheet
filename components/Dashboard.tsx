@@ -40,42 +40,42 @@ export default function Dashboard({ user }: any) {
 
   const createDoc = async () => {
 
-  if (!title.trim()) return;
+    if (!title.trim()) return;
 
-  const docTitle = title;
+    const docTitle = title;
 
-  // close modal instantly
-  setShowModal(false);
-  setTitle("");
+    // close modal instantly
+    setShowModal(false);
+    setTitle("");
 
-  const newRef = push(ref(db, "documents"));
+    const newRef = push(ref(db, "documents"));
 
-  try {
+    try {
 
-    await set(newRef, {
-      title: docTitle,
-      createdBy: user.name,
-      createdByUid: user.uid,
-      createdAt: Date.now(),
-      lastModified: Date.now(),
-      lastEditedBy: user.name
-    });
+      await set(newRef, {
+        title: docTitle,
+        createdBy: user.name,
+        createdByUid: user.uid,
+        createdAt: Date.now(),
+        lastModified: Date.now(),
+        lastEditedBy: user.name
+      });
 
-    router.push(`/doc/${newRef.key}`);
+      router.push(`/doc/${newRef.key}`);
 
-  } catch (err) {
+    } catch (err) {
 
-    console.error("Create document error:", err);
+      console.error("Create document error:", err);
 
-  }
-};
+    }
+  };
 
   return (
 
     <div className="min-h-screen bg-gray-100">
 
       {/* Header */}
-      <div className="flex items-center justify-between px-8 py-5 bg-white shadow">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between px-4 sm:px-8 py-5 bg-white shadow gap-3">
 
         <div className="flex items-center gap-3">
 
@@ -83,7 +83,7 @@ export default function Dashboard({ user }: any) {
             TM
           </div>
 
-          <h1 className="text-xl font-semibold">
+          <h1 className="text-xl font-semibold text-gray-900">
             Trademarkia Sheets
           </h1>
 
@@ -108,7 +108,7 @@ export default function Dashboard({ user }: any) {
 
 
       {/* Documents */}
-      <div className="p-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="p-4 sm:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
 
         {docs.map((doc) => (
 
@@ -118,15 +118,15 @@ export default function Dashboard({ user }: any) {
             onClick={() => router.push(`/doc/${doc.id}`)}
           >
 
-            <div className="font-semibold text-lg">
+            <div className="font-semibold text-lg text-gray-900">
               {doc.title}
             </div>
 
-            <div className="text-sm text-gray-500 mt-1">
+            <div className="text-sm text-gray-700 sm:text-gray-500 mt-1">
               Created by {doc.createdBy}
             </div>
 
-            <div className="text-sm text-gray-400 mt-2">
+            <div className="text-sm text-gray-600 sm:text-gray-400 mt-2">
               Last modified: {new Date(doc.lastModified).toLocaleString()}
             </div>
 
@@ -140,11 +140,11 @@ export default function Dashboard({ user }: any) {
       {/* Create Workbook Modal */}
       {showModal && (
 
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center">
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center px-4">
 
-          <div className="bg-white p-6 rounded-xl w-[400px] shadow-xl">
+          <div className="bg-white p-6 rounded-xl w-full max-w-[400px] shadow-xl">
 
-            <h2 className="text-lg font-semibold mb-4">
+            <h2 className="text-lg font-semibold mb-4 text-gray-900">
               Create new workbook
             </h2>
 

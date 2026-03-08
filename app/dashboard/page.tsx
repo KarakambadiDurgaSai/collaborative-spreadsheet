@@ -19,7 +19,11 @@ export default function DashboardPage() {
   }, []);
 
   if (!user) {
-    return <UserIdentity onJoin={setUser} />;
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <UserIdentity onJoin={setUser} />
+      </div>
+    );
   }
 
   return <Dashboard user={user} />;
